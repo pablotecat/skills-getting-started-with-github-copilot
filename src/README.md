@@ -29,6 +29,14 @@ A super simple FastAPI application that allows students to view and sign up for 
 If port 8000 is already in use, add `--port 8001` to the command and use
 port 8001 in the URLs above.
 
+## Testing
+
+Run the backend tests from the repository root:
+
+```bash
+python -m pytest
+```
+
 ## API Endpoints
 
 | Method | Endpoint                                                          | Description                                                         |
