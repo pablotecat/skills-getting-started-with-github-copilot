@@ -15,15 +15,27 @@ A super simple FastAPI application that allows students to view and sign up for 
    pip install fastapi uvicorn
    ```
 
-2. Run the application:
+2. From the `src` directory, run the application:
 
    ```
-   python app.py
+   python -m uvicorn app:app --reload
    ```
 
 3. Open your browser and go to:
+   - Web app: http://localhost:8000/
    - API documentation: http://localhost:8000/docs
    - Alternative documentation: http://localhost:8000/redoc
+
+If port 8000 is already in use, add `--port 8001` to the command and use
+port 8001 in the URLs above.
+
+## Testing
+
+Run the backend tests from the repository root:
+
+```bash
+python -m pytest
+```
 
 ## API Endpoints
 
@@ -31,6 +43,7 @@ A super simple FastAPI application that allows students to view and sign up for 
 | ------ | ----------------------------------------------------------------- | ------------------------------------------------------------------- |
 | GET    | `/activities`                                                     | Get all activities with their details and current participant count |
 | POST   | `/activities/{activity_name}/signup?email=student@mergington.edu` | Sign up for an activity                                             |
+| DELETE | `/activities/{activity_name}/signup?email=student@mergington.edu` | Unregister from an activity                                          |
 
 ## Data Model
 
